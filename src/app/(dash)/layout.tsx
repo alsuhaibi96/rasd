@@ -5,15 +5,14 @@ import { SimulatedBanner } from "@/components/shell/simulated-banner";
 import { Topbar } from "@/components/shell/topbar";
 import { getLang } from "@/lib/lang-server";
 import { getSnapshot } from "@/lib/repo";
-import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashLayout({ children }: { children: React.ReactNode }) {
-  const [snapshot, user, lang] = await Promise.all([getSnapshot(), currentUser(), getLang()]);
+  const [snapshot, lang] = await Promise.all([getSnapshot(), getLang()]);
   const ar = lang === "ar";
   return (
-    <RealtimeProvider snapshot={snapshot} user={user ?? "operator"} lang={lang}>
+    <RealtimeProvider snapshot={snapshot} user="operator" lang={lang}>
       <div className="flex min-h-dvh">
         <Sidebar />
         <div className="min-w-0 flex-1">

@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
 import { RunError } from "./scenario/runner";
-import { currentUser } from "./session";
 
-/** Wraps a route handler: resolves the operator and maps RunError to a JSON error response. */
+/** Wraps a route handler: supplies the operator name and maps RunError to a JSON error response. */
 export function handler<A extends unknown[]>(fn: (user: string, ...args: A) => Promise<unknown>) {
   return async (...args: A) => {
     try {
-      const user = (await currentUser()) ?? "operator";
+      const user = "operator";
       const out = await fn(user, ...args);
       return out instanceof Response ? out : NextResponse.json(out ?? { ok: true });
     } catch (e) {

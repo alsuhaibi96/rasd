@@ -58,7 +58,7 @@ function ManualRecord({ onSaved }: { onSaved: () => void }) {
       <SectionTitle title={tr("تسجيل اختبار يدوي (دون اتصال)", "Record a manual test (offline)")} sub={tr("لا يُدّعى العمل دون اتصال إلا من تشغيل مسجّل. افصل الشبكة، شغّل F-03، ثم سجّل النتيجة لكل مكوّن.", "Offline is only claimed from a recorded run. Disable the network, run F-03, then record the result per component.")} />
       <div className="mt-4 grid gap-3 text-xs sm:grid-cols-3">
         <select value={test} onChange={(e) => setTest(e.target.value)} className="rounded-lg border border-line-2 bg-surface-2 px-2 py-1.5">
-          <option value="TC-11a">TC-11a · Offline core replay</option><option value="TC-11b">TC-11b · Offline login & map</option><option value="AT-24">AT-24 · Offline test</option>
+          <option value="TC-11a">TC-11a · Offline core replay</option><option value="TC-11b">TC-11b · Offline map</option><option value="AT-24">AT-24 · Offline test</option>
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-line-2 bg-surface-2 px-2 py-1.5">
           {Object.keys(LABEL).map((k) => <option key={k} value={k}>{tr(...LABEL[k])}</option>)}

@@ -42,7 +42,7 @@ export const STACK = [
   ["Backend", "Next.js route handlers (Node), single process; SSE stream fed by pg LISTEN/NOTIFY + in-process emit"],
   ["Database", "PostgreSQL (pg driver, idempotent schema.sql); tables: stations, sensors, readings, alerts, thresholds, scenario_runs, assessments, area_assessments, recommendations, plan_versions, alert_transitions, events, test_records"],
   ["Engine", "src/engine — pure, deterministic, isomorphic TypeScript (server runner, What-if, Verification, unit tests)"],
-  ["Auth", "Signed cookie session (jose); all pages and APIs except login/ingest/health require it; ingest uses an API key"],
+  ["Auth", "No user login; all pages and APIs are open; ingest uses an API key"],
   ["Deployment", "Standalone build shipped by deploy/deploy.sh to a 2 GB VPS; systemd + nginx + certbot"],
-  ["Secrets", "Server .env only (AUTH_SECRET, ADMIN_PASSWORD, INGEST_API_KEY); nothing secret in the client bundle"],
+  ["Secrets", "Server .env only (DATABASE_URL, INGEST_API_KEY); nothing secret in the client bundle"],
 ] as const;

@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import { BadgeCheck, Bell, ClipboardList, Cpu, FlaskConical, LayoutGrid, LogOut, MapPin, ScrollText, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { BadgeCheck, Bell, ClipboardList, Cpu, FlaskConical, LayoutGrid, MapPin, ScrollText, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { dataSource } from "@/lib/derive";
@@ -30,15 +30,10 @@ export function useNavCounts() {
 const SOURCE_LABEL = { simulator: ["محاكاة", "Simulated"], device: ["أجهزة (غير متحقق منها)", "Devices (unverified)"], mixed: ["أجهزة + محاكاة", "Devices + simulated"] };
 const GROUPS = { ops: ["مركز العمليات", "Operations"], sim: ["المحاكاة والقرار", "Simulation & decisions"], gov: ["الحوكمة والتحقق", "Governance"] } as const;
 
-export function logout() {
-  fetch("/api/auth/logout", { method: "POST" }).then(() => (window.location.href = "/login"));
-}
-
 export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const counts = useNavCounts();
   const connected = useRasd((s) => s.connected);
-  const user = useRasd((s) => s.user);
   const sensors = useRasd((s) => s.sensors);
   const now = useNow(Date.parse(useRasd.getState().serverTime));
   const run = useRasd((s) => s.run);
@@ -101,16 +96,6 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <span className="text-muted">{tr("مصدر البيانات", "Data source")}</span>
             <span className="font-medium">{run ? tr("سيناريو محاكاة", "Simulated scenario") : tr(...(SOURCE_LABEL[dataSource(sensors, now)] as [string, string]))}</span>
           </div>
-        </div>
-        <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-          <span className="grid size-9 place-items-center rounded-full bg-surface-3 text-sm font-bold uppercase">{user.slice(0, 1)}</span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold">{user}</div>
-            <div className="flex items-center gap-1 text-xs text-muted"><ShieldCheck className="size-3" /> {tr("مشغّل النظام", "Operator")}</div>
-          </div>
-          <button onClick={logout} className="rounded-lg p-2 text-muted hover:bg-surface-3 hover:text-fg" title={tr("تسجيل الخروج", "Sign out")}>
-            <LogOut className="size-4 -scale-x-100" />
-          </button>
         </div>
       </div>
     </div>

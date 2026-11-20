@@ -1,4 +1,4 @@
-# API (all routes require the session cookie except `/api/auth/login`, `/api/health` and `/api/ingest`)
+# API (no user login; all routes are open. `/api/ingest` requires the `x-device-key` header)
 
 | Method & path | Purpose |
 |---|---|

@@ -206,7 +206,7 @@ export async function runVerification() {
   const rec = (id: string) => manual.find((m) => m.test_id === id);
   for (const [id, title, exp, pri] of [
     ["TC-11a", "Offline core replay", "Replay, validator, L0, L1 and views run with the network disabled", "P0"],
-    ["TC-11b", "Offline login and map assessment", "Login/session, fonts, map data, realtime channel offline — per component", "P0 (Partial allowed)"],
+    ["TC-11b", "Offline map assessment", "Fonts, map data, realtime channel offline — per component", "P0 (Partial allowed)"],
   ] as const) {
     const m = rec(id);
     add({

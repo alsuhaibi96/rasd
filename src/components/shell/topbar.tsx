@@ -1,5 +1,5 @@
 "use client";
-import { Bell, Languages, LayoutGrid, LogOut, Menu, X } from "lucide-react";
+import { Bell, Languages, LayoutGrid, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -7,7 +7,7 @@ import { dataSource } from "@/lib/derive";
 import { setLang, useLang, useTr } from "@/lib/i18n";
 import { useRasd } from "@/lib/store";
 import { useNow } from "@/lib/use-now";
-import { NAV, SidebarContent, logout, useNavCounts } from "./sidebar";
+import { NAV, SidebarContent, useNavCounts } from "./sidebar";
 
 export function Topbar() {
   const pathname = usePathname();
@@ -57,10 +57,6 @@ export function Topbar() {
             <Bell className="size-5" strokeWidth={1.8} />
             {alerts > 0 && <span className="absolute top-1.5 end-1.5 size-2 rounded-full bg-danger ring-2 ring-bg" />}
           </Link>
-          <span className="mx-1 hidden h-6 w-px bg-line sm:block" />
-          <button onClick={logout} className="hidden rounded-lg p-2 text-muted hover:bg-surface-2 hover:text-fg sm:block" title={tr("تسجيل الخروج", "Sign out")}>
-            <LogOut className="size-5 rtl:-scale-x-100" strokeWidth={1.8} />
-          </button>
         </div>
       </header>
 

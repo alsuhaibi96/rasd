@@ -4,7 +4,7 @@ The audit covers the prototype as of commit `6e85d31`, before the RASD-DEV-001 w
 
 | Area | Finding at audit | Evidence |
 |---|---|---|
-| Stack | Next.js 15 App Router, React 19, Tailwind 4, zustand, Recharts, MapLibre GL, `pg`, jose | `package.json` |
+| Stack | Next.js 15 App Router, React 19, Tailwind 4, zustand, Recharts, MapLibre GL, `pg` | `package.json` |
 | Data flow | Reading → `ingestReadings` → classify → `NOTIFY` → SSE → store | `src/lib/ingest.ts`, `src/lib/realtime.ts` |
 | Data sources | Only `device` / `simulator`. No `data_source`, `scenario_id`, `quality_status` | `db/schema.sql` |
 | L0 alerts | `classify()` / `isEscalation()`. Alerts open on escalation only, with a 10-min **wall-clock** dedup, so replays were not deterministic | `src/lib/severity.ts`, `src/lib/repo.ts` |
@@ -14,7 +14,7 @@ The audit covers the prototype as of commit `6e85d31`, before the RASD-DEV-001 w
 | Priority alert | Called every reading "قراءة حية" (live reading), including generated data. Violates F-03 TC-01 | `components/dashboard/priority-alert.tsx` |
 | Map | Local GeoJSON with no tile server, so it works offline | `public/geo/*` |
 | Fonts | `next/font`, self-hosted at build time | `src/app/layout.tsx` |
-| Auth | Signed cookie, middleware-protected. Ingest uses an API key | `src/middleware.ts` |
+| Auth | No user login. Ingest uses an API key | `src/app/api/ingest/route.ts` |
 | Tests | Severity unit tests only | `src/lib/severity.test.ts` |
 
 ## Reconciliation decisions

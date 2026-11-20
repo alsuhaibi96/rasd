@@ -28,7 +28,7 @@ Docs: [`docs/`](docs/), covering the technical audit, feature inventory, archite
 pnpm install
 cp .env.example .env.local        # set DATABASE_URL etc.
 pnpm db:setup                     # schema + 12 demo stations + 1h of history (add -- --reset to reseed)
-pnpm dev                          # http://localhost:3000  (login with ADMIN_USER / ADMIN_PASSWORD)
+pnpm dev                          # http://localhost:3000
 pnpm test                         # engine golden tests (F-03) + severity tests
 ```
 
